@@ -184,14 +184,18 @@ class Solutions {
     }
 
     public boolean isLeapYear(int year) {
-        if (year % 400 == 0) return true;
-        else if (year % 4 == 0) return true;
-        else return false;
+        if (year % 400 == 0)
+            return true;
+        else if (year % 4 == 0)
+            return true;
+        else
+            return false;
     }
 
     public void leapYearInRange(int start, int end) {
         for (int year = start; year <= end; year++) {
-            if (isLeapYear(year)) System.out.println(year);
+            if (isLeapYear(year))
+                System.out.println(year);
         }
     }
 
@@ -218,8 +222,10 @@ class Solutions {
         int cnt = 0;
 
         while (n != 0) {
-            if (n % 2 == 0) n /= 2;
-            else n -= 1;
+            if (n % 2 == 0)
+                n /= 2;
+            else
+                n -= 1;
             cnt += 1;
         }
 
@@ -245,9 +251,12 @@ class Solutions {
         while (low <= high) {
             mid = low + (high - low) / 2;
 
-            if (arr[mid] == k) return mid;
-            else if (arr[mid] < k) low = mid + 1;
-            else high = mid - 1;
+            if (arr[mid] == k)
+                return mid;
+            else if (arr[mid] < k)
+                low = mid + 1;
+            else
+                high = mid - 1;
         }
 
         return low;
@@ -267,7 +276,8 @@ class Solutions {
                     break;
                 }
             }
-            if (match) count++;
+            if (match)
+                count++;
         }
 
         return count;
@@ -402,20 +412,20 @@ class Solutions {
     }
 
     public void getNFibonacciNumbers(int n) {
-//        int cnt = 0;
-//        int n1 = 0;
-//        int n2 = 1;
-//        int sum;
-//
-//        System.out.println(n1);
-//        System.out.println(n2);
-//        while (cnt < n - 2) {
-//            sum = n1 + n2;
-//            System.out.println(sum);
-//            n1 = n2;
-//            n2 = sum;
-//            cnt++;
-//        }
+        // int cnt = 0;
+        // int n1 = 0;
+        // int n2 = 1;
+        // int sum;
+        //
+        // System.out.println(n1);
+        // System.out.println(n2);
+        // while (cnt < n - 2) {
+        // sum = n1 + n2;
+        // System.out.println(sum);
+        // n1 = n2;
+        // n2 = sum;
+        // cnt++;
+        // }
 
         // Approach 2
 
@@ -449,7 +459,8 @@ class Solutions {
             }
         }
 
-        if (secondLargest == Integer.MIN_VALUE) return -1;
+        if (secondLargest == Integer.MIN_VALUE)
+            return -1;
 
         return secondLargest;
     }
@@ -461,9 +472,11 @@ class Solutions {
 
         for (Object ele : inputList) {
             if (ele instanceof List) {
-                @SuppressWarnings("unchecked") List<Object> cleanedSubList = removeEmptyLists((List<Object>) ele);
+                @SuppressWarnings("unchecked")
+                List<Object> cleanedSubList = removeEmptyLists((List<Object>) ele);
 
-                if (!cleanedSubList.isEmpty()) result.add(cleanedSubList);
+                if (!cleanedSubList.isEmpty())
+                    result.add(cleanedSubList);
             } else {
                 result.add(ele);
             }
@@ -493,12 +506,14 @@ class Solutions {
     public List<Integer> findDuplicateElements(int[] arr) {
         // Worst time complexity
 
-        if (arr.length == 0) return new ArrayList<>();
+        if (arr.length == 0)
+            return new ArrayList<>();
 
         int max = arr[0];
 
         for (int ele : arr) {
-            if (ele > max) max = ele;
+            if (ele > max)
+                max = ele;
         }
 
         int[] hash = new int[max + 1];
@@ -509,7 +524,8 @@ class Solutions {
         List<Integer> result = new ArrayList<>();
 
         for (int idx = 0; idx < hash.length; idx++) {
-            if (hash[idx] > 1) result.add(idx);
+            if (hash[idx] > 1)
+                result.add(idx);
         }
 
         return result;
@@ -526,7 +542,8 @@ class Solutions {
             }
         }
 
-        if (lastIdx == -1) return "";
+        if (lastIdx == -1)
+            return "";
 
         int firstIdx = -1;
         for (int idx = 0; idx < s.length(); idx++) {
@@ -538,11 +555,27 @@ class Solutions {
 
         return s.substring(firstIdx, lastIdx + 1);
     }
+
+    public boolean isomorphicString(String s, String t) {
+        int[] sMap = new int[256];
+        int[] tMap = new int[256];
+
+        for (int idx = 0; idx < s.length(); idx++) {
+            if (sMap[s.charAt(idx)] != tMap[t.charAt(idx)]) {
+                return false;
+            }
+
+            sMap[s.charAt(idx)] = idx + 1;
+            tMap[t.charAt(idx)] = idx + 1;
+        }
+
+        return true;
+    }
 }
 
 public class Programs {
     public static void main(String[] args) {
         Solutions solutions = new Solutions();
-        System.out.println(solutions.largeOddNum("003618286"));
+        System.out.println(solutions.isomorphicString("cat", "dog"));
     }
 }
