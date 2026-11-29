@@ -578,27 +578,83 @@ class Solutions {
     public boolean anagramStrings(String s, String t) {
         // O(N) time & O(k) space
 
-        HashMap<Character, Integer> sMap = new HashMap<>();
-        HashMap<Character, Integer> tMap = new HashMap<>();
+//        HashMap<Character, Integer> sMap = new HashMap<>();
+//        HashMap<Character, Integer> tMap = new HashMap<>();
+//
+//        for (int idx = 0; idx < s.length(); idx++) {
+//            sMap.put(s.charAt(idx), sMap.getOrDefault(s.charAt(idx), 0) + 1);
+//            tMap.put(t.charAt(idx), tMap.getOrDefault(t.charAt(idx), 0) + 1);
+//        }
+//
+//        for (Map.Entry<Character, Integer> entry : sMap.entrySet()) {
+//            if (!tMap.containsKey(entry.getKey()) || !tMap.get(entry.getKey()).equals(entry.getValue())) {
+//                return false;
+//            }
+//        }
+//
+//        return true;
 
-        for (int idx = 0; idx < s.length(); idx++) {
-            sMap.put(s.charAt(idx), sMap.getOrDefault(s.charAt(idx), 0) + 1);
-            tMap.put(t.charAt(idx), tMap.getOrDefault(t.charAt(idx), 0) + 1);
+        // Optimal O(N) time & O(1) time
+
+        if (s.length() != t.length()) {
+            return false;
         }
 
-        for (Map.Entry<Character, Integer> entry : sMap.entrySet()) {
-            if (!tMap.containsKey(entry.getKey()) || !tMap.get(entry.getKey()).equals(entry.getValue())) {
+        int[] freqS = new int[26], freqT = new int[26];
+        for (int idx = 0; idx < s.length(); idx++) {
+            freqS[s.charAt(idx) - 'a']++;
+            freqT[t.charAt(idx) - 'a']++;
+        }
+
+        for (int charIdx = 0; charIdx < freqS.length; charIdx++) {
+            if (freqS[charIdx] != freqT[charIdx]) {
                 return false;
             }
         }
 
         return true;
     }
+
+    class Pair {
+        int freq;
+        char ele;
+
+        Pair(int freq, char ele) {
+            this.freq = freq;
+            this.ele = ele;
+        }
+    }
+
+    public List<Character> frequencySort(String s) {
+        Pair[] hash = new Pair[26];
+
+        for (int idx = 0; idx < hash.length; idx++) {
+            hash[idx] = new Pair(0, (char) (idx + 'a'));
+        }
+
+        for (int idx = 0; idx < s.length(); idx++) {
+            hash[s.charAt(idx) - 'a'].freq++;
+        }
+
+        Arrays.sort(hash, (p1, p2) -> {
+            if (p1.freq != p2.freq) return p2.freq - p1.freq;
+            return p1.ele - p2.ele;
+        });
+
+        List<Character> ans = new ArrayList<>();
+
+        for (int idx = 0; idx < hash.length; idx++) {
+            if (hash[idx].freq == 0) break;
+            ans.add(hash[idx].ele);
+        }
+
+        return ans;
+    }
 }
 
 public class Programs {
     public static void main(String[] args) {
         Solutions solutions = new Solutions();
-        System.out.println(solutions.anagramStrings("dog", "cat"));
+        System.out.println(solutions.frequencySort("ccbbddaaa"));
     }
 }
